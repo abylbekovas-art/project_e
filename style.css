@@ -161,24 +161,76 @@ nav a:hover {
 }
 
 .book-grid {
-    display: grid;
-    justify-content: start;
-    gap: 25px;
-    padding: 20px 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 24px;
+    width: 100%;
+    overflow-x: auto;
+    padding: 15px 10px 251;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
 }
 
 .book-card {
-    width: 250px;
+    flex: 0 0 240px;
+    width: 240px;
+    height: 490px;
+    min-height: 490px;
     box-sizing: border-box;
-    padding: 15px;
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.book-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    display: block;
+}
+
+.book-grid::-webkit-scrollbar {
+    height: 12px;
+}
+
+.book-grid::-webkit-scrollbar-track {
+    background: #e5eaf1;
+    border-radius: 10px;
+}
+
+.book-grid::-webkit-scrollbar-thumb {
+    background: #54799f;
+    border-radius: 10px;
+}
+
+.book-grid::-webkit-scrollbar-thumb:hover {
+    background: #294d75;
 }
 
 .book-cover {
     width: 100%;
-    height: 280px;
+    height: 270px;
     object-fit: contain;
-    display: block;
+    flex-shrink: 0;
+}
+
+.book-card h2 {
+    min-height: 56px;
+}
+
+.book-card form {
+    margin-top: auto;
+}
+
+.book-card button {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+.book-card form bottom {
+    width: 100%;
+    min-height: 44px;
 }
 
 .book-info {
@@ -291,15 +343,16 @@ footer {
 }
 
 .page .book-grid {
-    display: grid !important; 
-    grid-template-columns: none !important;
-    grid-auto-flow: column !important;
-    gap: 25px
+    display: grid 
+    grid-template-columns: none
+    grid-auto-flow: column;
+    gap: 25px;
     overflow-x: auto;
     overflow-y: hidden;
     padding: 20px 10px;
     align-items: start;
 }
+
 .page .book-cover {
     width: 100%;
     height: 260px;
@@ -401,8 +454,9 @@ form button.reserve-btn {
     font-weight: bold !important;
     cursor: pointer !important;
     box-shadow: 0 4px 12px rgba(40, 100, 180, 0.2) !important;
-    transition: 0.3s ease !important;
-}
+    margin-top: 0;
+    font-size: 27px;
+        }
 
 form button.reserve-btn:hover {
     background: #194d91 !important;
@@ -412,4 +466,294 @@ form button.reserve-btn:hover {
 
 .reserve-btn:active {
     transform: scale(0.98);
+}
+        
+      
+@media (max-width: 900px) {
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.upload-section {
+    margin: 20px 0;
+    width: 100%;
+}
+
+.upload-label {
+    display: block;
+    font-weight: 600;
+    color: #243b5a;
+    margin-bottom: 10px;
+}
+
+.upload-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 18px;
+    border: 2px dashed #4776a8;
+    border-radius: 14px;
+    background: #f5f8fc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-box:hover {
+    background: #eaf1fa;
+    border-color: #244f7d;
+}
+
+.upload-box input {
+    display: none;
+}
+
+.upload-button {
+    background: #315f91;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+#file-name {
+    color: #52647a;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.upload-section small {
+    display: block;
+    color: #7b8795;
+    margin-top: 8px;
+}
+.card-col{
+    padding-top:5px;
+
+}
+
+/* ===== E-LIBRARY REGISTRATION ===== */
+
+.register-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf6fd, #f5fbff, #dceffc);
+    color: #153f68;
+}
+
+.register-header {
+    background:#101d3a;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 38px;
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.brand small {
+    color: #ffffff;
+}
+
+.register-header nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.register-header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-header nav a:hover {
+    color: #9bdcff;
+}
+
+.register-container {
+    min-height: 78vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 850px;
+    background: rgba(255,255,255,0.96);
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(55, 40, 100, 0.13);
+}
+
+.register-title {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    border-bottom: 1px solid #ded9ef;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+}
+
+.user-icon {
+    background: #287dbb;
+    color: white;
+    min-width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+.register-title h1 {
+    font-size: 28px;
+    margin: 0 0 10px;
+    color: #153f68;
+}
+
+.register-title p {
+    margin: 0;
+    color: #90b3f410;
+    line-height: 1.5;
+}
+
+.register-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 1px solid #d4cfea;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #287dbb;
+    box-shadow: 0 0 0 3px rgba(88,69,196,0.12);
+}
+
+.form-group input::placeholder {
+    color: #a4aabf;
+}
+
+.register-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: #287dbb;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background: #153f68;
+    transform: translateY(-2px);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    color: #7196ef;
+}
+
+.login-link a {
+    color: #287dbb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-footer {
+    background: #24253f;
+    color: #d2d6eb;
+    text-align: center;
+    padding: 22px;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 650px) {
+
+    .register-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .register-header nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .register-card {
+        padding: 23px 18px;
+    }
+
+    .register-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .register-title {
+        align-items: flex-start;
+    }
+
+    .register-title h1 {
+        font-size: 22px;
+    }
+
+    .user-icon {
+        min-width: 52px;
+        height: 52px;
+        font-size: 25px;
+    }
 }
