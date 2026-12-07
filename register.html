@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | E-LIBRARY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="register-page">
+
+<header class="register-header">
+    <div class="brand">
+        <span class="brand-icon">📚</span>
+        <div>
+            <h2>E-LIBRARY</h2>
+        </div>
+    </div>
+
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/catalog">Каталог</a>
+        <a href="/login">Личный кабинет</a>
+    </nav>
+</header>
+
+<main class="register-container">
+
+    <div class="register-card">
+
+        <div class="register-title">
+            <div class="user-icon">🎓</div>
+            <div>
+                <h1>Регистрация студента</h1>
+                <p>Создайте аккаунт электронной библиотеки</p>
+            </div>
+        </div>
+
+        <form method="POST" action="/register">
+
+            <div class="register-grid">
+
+                <div class="form-group">
+                    <label>ФИО</label>
+                    <input type="text" name="full_name"
+                    placeholder="Введите полное имя" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email"
+                    placeholder="ivanov_i@iuca.kg" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password"
+                    placeholder="Придумайте пароль" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Направление</label>
+                    <input type="text" name="direction"
+                    placeholder="Ваше направление" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Группа</label>
+                    <input type="text" name="group"
+                    placeholder="Группа" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Номер ID card</label>
+                    <input type="text" name="student_id"
+                    placeholder="Введите номер" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" name="phone"
+                    placeholder="+996" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="register-button">
+                Зарегистрироваться
+            </button>
+
+            <p class="login-link">
+                Уже есть аккаунт?
+                <a href="/login">Войти</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer class="register-footer">
+    E-LIBRARY © 2026
+</footer>
+
+</body>
+</html>
