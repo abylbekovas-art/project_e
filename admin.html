@@ -362,7 +362,7 @@ td {
 <!-- SIDEBAR -->
 <aside class="sidebar">
 
-    <div class="logo">E-<span>LIBRARY</span></div>
+        <a href="/" class="logo">📚 E-LIBRARY</a>
 
     <div class="menu-label">ГЛАВНОЕ МЕНЮ</div>
 
@@ -446,6 +446,23 @@ td {
                       placeholder="Описание книги"
                       required></textarea>
 
+            <div class="upload-section">
+    <label class="upload-label">Обложка книги</label>
+
+    <label for="cover" class="upload-box">
+        <input
+            type="file"
+            id="cover"
+            name="cover"
+            accept=".jpg,.jpeg,.png,.webp"
+        >
+
+        <span class="upload-button">📁 Выбрать обложку</span>
+        <span id="file-name">Файл не выбран</span>
+    </label>
+
+    <small>Форматы: JPG, JPEG, PNG, WEBP</small>
+</div>
             <button class="primary-btn" type="submit">
                 ＋ Добавить книгу
             </button>
